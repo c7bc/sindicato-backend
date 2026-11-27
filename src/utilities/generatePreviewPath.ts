@@ -1,29 +1,25 @@
-import { PayloadRequest, CollectionSlug } from 'payload'
-
-const collectionPrefixMap: Partial<Record<CollectionSlug, string>> = {
-  posts: '/posts',
-}
-
-type Props = {
-  collection: keyof typeof collectionPrefixMap
-  slug: string
-  req: PayloadRequest
-}
-
-export const generatePreviewPath = ({ collection, slug }: Props) => {
-  // Allow empty strings, e.g. for the homepage
-  if (slug === undefined || slug === null) {
+export function getPreviewDocumentPath(collection: string | null, slug: string | null | undefined) {
+  if (collection !== 'posts' || !slug?.trim()) return null
+  if (slug === '.' || slug === '..' || slug.includes('/') || slug.includes('\\')) {
     return null
   }
 
-  const encodedParams = new URLSearchParams({
+  return `/posts/${encodeURIComponent(slug)}`
+}
+
+export function generatePreviewPath({ collection, slug }: { collection: 'posts'; slug: unknown }) {
+  if (typeof slug !== 'string') return null
+
+  const secret = process.env.PREVIEW_SECRET
+  const path = getPreviewDocumentPath(collection, slug)
+  if (!secret?.trim() || !slug || !path) return null
+
+  const params = new URLSearchParams({
     slug,
     collection,
-    path: `${collectionPrefixMap[collection]}/${slug}`,
-    previewSecret: process.env.PREVIEW_SECRET || '',
+    path,
+    previewSecret: secret,
   })
 
-  const url = `/next/preview?${encodedParams.toString()}`
-
-  return url
+  return `/next/preview?${params.toString()}`
 }

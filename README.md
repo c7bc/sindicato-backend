@@ -19,12 +19,15 @@ Painel editorial em Payload CMS que atende três portais institucionais. O conte
 
 ## Desenvolvimento
 
-Use Node.js 22, pnpm e um ambiente de teste com PostgreSQL e armazenamento conforme [.env.example](.env.example). Configure os serviços antes de iniciar o CMS.
+Use Node.js 22, pnpm e um PostgreSQL de desenvolvimento. Copie [.env.example](.env.example) para `.env` e defina a conexão e os segredos locais. Configure o armazenamento para testar uploads.
 
 ~~~sh
 pnpm install --frozen-lockfile
+pnpm payload migrate
 pnpm dev
 ~~~
+
+Abra `http://localhost:3000/admin`. As migrações preparam o banco vazio. Defina também `PREVIEW_SECRET` para testar a prévia de um rascunho com um usuário autenticado.
 
 O repositório inclui testes de integração e de navegador. Execute pnpm test:int e pnpm test:e2e em um ambiente descartável configurado.
 

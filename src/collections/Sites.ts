@@ -51,6 +51,7 @@ export const Sites: CollectionConfig = {
       name: 'webhookSecret',
       label: 'Secret do Webhook',
       type: 'text',
+      access: { read: ({ req }) => Boolean(req.user) },
       admin: {
         position: 'sidebar',
         description: 'Token secreto para autenticação',
