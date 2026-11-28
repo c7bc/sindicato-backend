@@ -109,8 +109,10 @@ export default buildConfig({
   plugins: [
     ...plugins,
     vercelBlobStorage({
+      alwaysInsertFields: true,
       collections: {
-        media: { prefix: 'media' },
+        // Media are public. Use the complete Blob path, including the object key for new uploads.
+        media: { prefix: 'media', disablePayloadAccessControl: true },
       },
       token: process.env.BLOB_READ_WRITE_TOKEN || '',
     }),

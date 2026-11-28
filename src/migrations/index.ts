@@ -11,6 +11,7 @@ import * as migration_20260423_210000_fix_locked_docs_rels from './20260423_2100
 import * as migration_20260426_010000_media_prefix from './20260426_010000_media_prefix';
 import * as migration_20261127_200000_site_webhooks from './20261127_200000_site_webhooks';
 import * as migration_20261127_223500_payload_3_94 from './20261127_223500_payload_3_94';
+import * as migration_20261127_225800_blob_object_key from './20261127_225800_blob_object_key';
 
 export const migrations = [
   {
@@ -77,5 +78,10 @@ export const migrations = [
     up: migration_20261127_223500_payload_3_94.up,
     down: migration_20261127_223500_payload_3_94.down,
     name: '20261127_223500_payload_3_94',
+  },
+  {
+    up: migration_20261127_225800_blob_object_key.up,
+    down: migration_20261127_225800_blob_object_key.down,
+    name: '20261127_225800_blob_object_key',
   },
 ];
