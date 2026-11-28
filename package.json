@@ -7,7 +7,8 @@
   "scripts": {
     "build": "cross-env NODE_OPTIONS=--no-deprecation next build --webpack",
     "postbuild": "next-sitemap --config next-sitemap.config.cjs",
-    "ci": "pnpm run payload migrate && pnpm build",
+    "ci": "pnpm run migrate:deploy && pnpm build",
+    "migrate:deploy": "pnpm run payload run src/migrate-for-deploy.ts",
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev --webpack",
     "dev:prod": "cross-env NODE_OPTIONS=--no-deprecation rm -rf .next && pnpm build && pnpm start",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",

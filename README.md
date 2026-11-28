@@ -31,6 +31,10 @@ Abra `http://localhost:3000/admin`. As migrações preparam o banco vazio. Defin
 
 O repositório inclui testes de integração e de navegador. Execute pnpm test:int e pnpm test:e2e em um ambiente descartável configurado.
 
+## Deploy
+
+A Vercel usa `pnpm run ci` para migrar e compilar. Bancos com histórico de migração normal usam o CLI do Payload. O banco legado foi inicializado com schema push. O deploy preserva esse registro e aplica as migrações a partir de `20261127_200000_site_webhooks`, sem recriar o schema existente.
+
 ## Direitos
 
 Projeto proprietário. O uso atende aos clientes contratantes, conforme os termos do projeto original.
