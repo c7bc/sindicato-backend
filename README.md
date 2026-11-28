@@ -19,7 +19,7 @@ Painel editorial em Payload CMS que atende três portais institucionais. O conte
 
 ## Desenvolvimento
 
-Use Node.js 22, pnpm e um PostgreSQL de desenvolvimento. Copie [.env.example](.env.example) para `.env` e defina a conexão e os segredos locais. Configure o armazenamento para testar uploads.
+Use Node.js 24.22.3 ou superior da série 24, pnpm e um PostgreSQL de desenvolvimento. Copie [.env.example](.env.example) para `.env` e defina a conexão e os segredos locais. Configure o armazenamento para testar uploads.
 
 ~~~sh
 pnpm install --frozen-lockfile

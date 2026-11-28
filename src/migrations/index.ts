@@ -10,6 +10,7 @@ import * as migration_20260420_120000_denuncias from './20260420_120000_denuncia
 import * as migration_20260423_210000_fix_locked_docs_rels from './20260423_210000_fix_locked_docs_rels';
 import * as migration_20260426_010000_media_prefix from './20260426_010000_media_prefix';
 import * as migration_20261127_200000_site_webhooks from './20261127_200000_site_webhooks';
+import * as migration_20261127_223500_payload_3_94 from './20261127_223500_payload_3_94';
 
 export const migrations = [
   {
@@ -71,5 +72,10 @@ export const migrations = [
     up: migration_20261127_200000_site_webhooks.up,
     down: migration_20261127_200000_site_webhooks.down,
     name: '20261127_200000_site_webhooks',
+  },
+  {
+    up: migration_20261127_223500_payload_3_94.up,
+    down: migration_20261127_223500_payload_3_94.down,
+    name: '20261127_223500_payload_3_94',
   },
 ];
